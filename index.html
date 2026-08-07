@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Dragon</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background: #000;
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        margin: 15px 10px;
+        font-size: 24px;
+    }
+
+    video {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        display: block;
+        margin: auto;
+        background: #000;
+    }
+
+    p {
+        font-size: 16px;
+        padding: 0 20px;
+    }
+
+    .share {
+        background: #ff4500;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 30px;
+        font-size: 17px;
+        font-weight: bold;
+        margin: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🐉 Your Dragon Has Been Chosen</h1>
+
+<video id="dragonVideo" controls autoplay playsinline>
+    Your browser does not support video.
+</video>
+
+<p>🔥 Share this page — your friend may discover a different dragon!</p>
+
+<button class="share" onclick="sharePage()">🔗 Share</button>
+
+<script>
+
+const dragons = [
+    "Dragon 1.mp4",
+    "Dragon 2.mp4",
+    "Dragon 3.mp4",
+    "Dragon 4.mp4",
+    "Dragon 5.mp4",
+];
+
+// Random Dragon चुनना
+const randomDragon =
+    dragons[Math.floor(Math.random() * dragons.length)];
+
+// Video लगाना
+document.getElementById("dragonVideo").src = randomDragon;
+
+
+// Share button
+async function sharePage() {
+
+    if (navigator.share) {
+
+        try {
+            await navigator.share({
+                title: "Your Dragon Has Been Chosen 🐉",
+                text: "Open this and discover your dragon!",
+                url: window.location.href
+            });
+
+        } catch (error) {
+            console.log("Share cancelled");
+        }
+
+    } else {
+
+        alert("इस page का link copy करके share करें।");
+
+    }
+}
+
+</script>
+
+</body>
+</html>
